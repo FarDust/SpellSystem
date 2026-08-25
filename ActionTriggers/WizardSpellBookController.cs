@@ -11,12 +11,12 @@ public class WizardSpellBookController : MonoBehaviour
     public Animator animator;
     public GameObject spellUI;
     private float currentFrame = 0f;
-    private CharacterController2D movement;
+    private Component movement;
     private List<float> lastCast;
 
     private void Start()
     {
-        movement = gameObject.GetComponent<CharacterController2D>();
+        movement = gameObject.GetComponent("CharacterController2D");
         lastCast = new List<float>(new float[spellbook.spells.Count]);
         
     }
@@ -59,6 +59,8 @@ public class WizardSpellBookController : MonoBehaviour
     }
 
     private IEnumerator spellDelay(float seconds) {
+        if (movement == null)
+            yield break;
         movement.enabled = false;
         yield return new WaitForSeconds(seconds);
         movement.enabled = true;
